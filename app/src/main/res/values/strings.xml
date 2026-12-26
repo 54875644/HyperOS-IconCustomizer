@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">图标自定义</string>
+    <string name="app_full_name">HyperOS 图标自定义</string>
+    <string name="app_subtitle">HyperOS 3 · LSPosed 模块</string>
+    <string name="xposed_description">为 HyperOS 3 主题壁纸的大图标编辑页增加应用名称修改与本地图标上传，并在系统桌面生效；支持隐藏“更多图标”推荐区域，不修改系统分区。</string>
+
+    <!-- Home -->
+    <string name="about">关于</string>
+    <string name="module_status">模块状态</string>
+    <string name="status_standby">待激活</string>
+    <string name="status_partial">部分生效</string>
+    <string name="status_active">已生效</string>
+    <string name="status_home">系统桌面</string>
+    <string name="status_theme">主题壁纸</string>
+    <string name="status_connected">已连接</string>
+    <string name="status_disconnected">未连接</string>
+    <string name="first_run_hint">首次使用请在 LSPosed 中启用本模块并重启手机；修改后点“刷新桌面”即可立即生效。</string>
+    <string name="open_theme">打开主题壁纸</string>
+    <string name="reload_launcher">刷新桌面</string>
+    <string name="feature_settings">功能设置</string>
+    <string name="hide_more_title">去除“更多图标”</string>
+    <string name="hide_more_summary">隐藏图标编辑页中由主题壁纸推荐的“更多图标”区域（默认开启）</string>
+    <string name="apps_section">已自定义应用</string>
+    <string name="apps_count_fmt">已自定义应用 · %1$d</string>
+    <string name="reset_all">全部恢复</string>
+    <string name="empty_title">还没有自定义应用</string>
+    <string name="empty_desc">打开主题壁纸，进入应用的大图标编辑页，在“已有图标”末尾上传本地图标，或在上方修改应用名称，点 √ 保存即可在此处管理。</string>
+    <string name="footer_note">本模块不修改系统分区 · 配置仅保存在模块应用私有目录</string>
+    <string name="restore">恢复</string>
+    <string name="chip_name">名称</string>
+    <string name="chip_icon">图标</string>
+    <string name="reset_all_title">恢复全部默认</string>
+    <string name="reset_all_message">将移除所有已自定义应用的图标与名称覆盖项，确定继续？</string>
+    <string name="cancel">取消</string>
+    <string name="confirm_reset">恢复</string>
+
+    <!-- Toasts -->
+    <string name="toast_no_theme">未找到主题壁纸应用</string>
+    <string name="toast_launcher_not_connected">系统桌面尚未连接模块，请先在 LSPosed 中启用本模块并重启手机</string>
+    <string name="toast_reload_sent">已通知系统桌面刷新图标</string>
+    <string name="toast_restored_one">已恢复“%1$s”的默认图标和名称</string>
+    <string name="toast_all_restored">已恢复全部默认设置</string>
+    <string name="toast_hide_more_on">已开启：隐藏“更多图标”</string>
+    <string name="toast_hide_more_off">已关闭：显示“更多图标”</string>
+    <string name="toast_no_name">请输入正确的应用名称</string>
+    <string name="toast_no_browser">未找到可用的浏览器</string>
+
+    <!-- About -->
+    <string name="about_desc">为 HyperOS 3 打造的大图标编辑增强模块</string>
+    <string name="about_source">项目源码</string>
+    <string name="about_issues">问题反馈</string>
+    <string name="about_license">开源协议</string>
+    <string name="about_style_ref">样式参考</string>
+    <string name="about_style_ref_value">HyperCeiler（仅参考 HyperOS 界面风格）</string>
+    <string name="about_principle_title">实现说明</string>
+    <string name="about_principle">基于 LSPosed API 102 开发，以运行时 Hook 增强“主题壁纸”的大图标选择页，并在“系统桌面”读取图标与名称时应用自定义结果。\n\n不修改系统分区、不替换任何系统 APK；自定义图标与名称仅保存在模块自身的私有目录中，可随时在主页一键恢复。</string>
+    <string name="about_scope_title">作用域</string>
+    <string name="about_scope">com.android.thememanager（主题壁纸）\ncom.miui.home（系统桌面）</string>
+    <string name="about_tech_title">兼容与构建</string>
+    <string name="about_tech">目标环境：HyperOS 3.0.305 / Android 16\n参考版本：主题壁纸 10.9.2.0 · 系统桌面 RELEASE-6.01.05.2408\n模块由 GitHub Actions 自动构建并发布 Release。</string>
+    <string name="about_footer">© 2026 HyperOS-IconCustomizer Contributors · GPL-3.0</string>
+</resources>
