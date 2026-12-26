@@ -6,6 +6,7 @@ import android.graphics.Bitmap;
 import android.os.Bundle;
 import android.os.SystemClock;
 import android.text.TextUtils;
+import android.util.LruCache;
 
 import com.hyperos.iconcustomizer.util.IconArt;
 
@@ -33,7 +34,8 @@ public final class RemoteConfig {
     }
 
     private static final Map<String, Entry> ENTRIES = new ConcurrentHashMap<>();
-    private static final Map<String, Bitmap> ICON_CACHE = new ConcurrentHashMap<>();
+    // Bound decoded source bitmaps so customizing many apps cannot exhaust the launcher heap.
+    private static final LruCache<String, Bitmap> ICON_CACHE = new LruCache<>(16);
 
     private static volatile Context sAppContext;
     private static volatile boolean sLoaded = false;
@@ -62,7 +64,7 @@ public final class RemoteConfig {
         sLoaded = false;
         sLoadOk = false;
         ENTRIES.clear();
-        ICON_CACHE.clear();
+        ICON_CACHE.evictAll();
     }
 
     private static synchronized void ensureLoaded(Context context) {
@@ -176,12 +178,6 @@ public final class RemoteConfig {
             byte[] data = IconArt.readAll(in);
             Bitmap bmp = IconArt.decodeScaled(data, 512);
             if (bmp != null) {
-                String prefix = entry.pkg + "#";
-                for (String oldKey : new java.util.ArrayList<>(ICON_CACHE.keySet())) {
-                    if (oldKey.startsWith(prefix) && !oldKey.equals(key)) {
-                        ICON_CACHE.remove(oldKey);
-                    }
-                }
                 ICON_CACHE.put(key, bmp);
                 return bmp;
             }
